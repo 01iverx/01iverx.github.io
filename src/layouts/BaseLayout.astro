@@ -39,6 +39,12 @@ const alternates =
       <link rel="alternate" hreflang={HTML_LANG[alt.code]} href={alt.href} />
     ))}
     {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
+    {/* 访问统计：GoatCounter，只在正式构建里加载，本地开发不计数。后台：https://01iverx.goatcounter.com
+        count.js 放在站内（public/js/goatcounter.js，来自 arp242/goatcounter，ISC 许可），
+        因为官方 CDN gc.zgo.at 在中国大陆连不上。 */}
+    {import.meta.env.PROD && (
+      <script is:inline data-goatcounter="https://01iverx.goatcounter.com/count" async src="/js/goatcounter.js"></script>
+    )}
   </head>
   <body>
     <CyberCanvas />
