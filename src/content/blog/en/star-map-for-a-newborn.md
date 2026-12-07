@@ -1,88 +1,86 @@
 ---
-title: "A Starry Sky for a New Life: Drawing a Birth Star Map with Code"
-description: A friend's baby was born, and I wanted to gift her the starry sky from the exact moment of her birth. Hand-drawing it was too hard, so I built Star Map Prints—a star map poster studio powered by code and AI.
+title: A Starry Sky for a New Life
+description: A friend's baby was born, and I wanted to gift her a sky map of the exact moment she arrived—so I built Star Map Prints, a star map poster studio powered by code and AI.
 date: 2026-12-07
 tags: [AI, Side Project, Astronomy, Frontend]
 draft: false
 translatedFrom: zh
-sourceHash: 937b631604c5
+sourceHash: fbb1f1346cdb
 ---
 
-A little while ago, a friend's baby was born.
+A little while ago, a friend of mine had a baby.
 
-After offering my congratulations, I started worrying about what gift to get. Clothes, toys, and traditional gold lockets are all nice, yet something felt missing. I wanted to give something she would still take out and look at when she grows up.
+After offering my congratulations, I started stressing over what gift to get. Clothes, toys, a gold longevity lock—all great options, yet something felt missing. I wanted to give something she would still pull out and look at years later when she grows up.
 
-What I eventually landed on was this: **a star map depicting the night sky directly above the place and exact moment she was born.**
+What I finally landed on was: **a star map depicting the night sky directly overhead at the exact moment and place she was born.** (Plus a red envelope)
 
-When she grows up and looks at it someday, she'll know what the sky looked like when she arrived in this world—which constellations were rising, whether the moon was full or crescent, and which planets hung near the horizon. I also hope that, like the stars, she will have the courage to explore distant places and grow up happily under this beautiful sky.
+When she's older and happens to come across this print one day, she'll know what the sky looked like the moment she came into the world—which constellations were rising, whether the moon was full or a crescent, and which planets were hanging near the horizon. I also hope she never loses that sense of wonder when looking up at the stars, has the courage to explore further, and grows up happy beneath this beautiful sky.
 
-## Too Hard to Draw by Hand? Write Code Instead
+## Too Hard to Draw by Hand, So I Wrote Code
 
-The idea was romantic, but executing it was a practical challenge.
+Clearly, there's no way I could draw an accurate star map by hand. Placing stars one by one in a graphics editor? Even more out of the question. There are off-the-shelf custom star map services online, sure, but the styles weren't quite to my taste, and previews come with watermarks (or even cost money).
 
-Drawing an accurate star map by hand was clearly out of the question. Placing stars one by one in illustration software would not only be tedious, it would also be hard to guarantee accuracy. There are off-the-shelf custom star map services online, of course, but their styles aren't always great, and their previews come with watermarks.
+As an engineer who spent years building mapping software, I fell back on code: **star positions can be calculated.** Given a timestamp and geographic coordinates, you can compute the entire sky overhead at that exact instant.
 
-As someone who writes code every day, my first instinct was: **star positions can be calculated.** As long as you have the timestamp, latitude, and longitude, you can compute the entire sky overhead at that moment. So why not just draw it with code?
-
-That led to [Star Map Prints](https://01iverx.github.io/star-map-prints/), a small browser-based studio for designing star map posters. The source code is on [GitHub](https://github.com/01iverx/star-map-prints).
+That's how [Star Map Prints](https://01iverx.github.io/star-map-prints/) was born—a small browser-based studio for designing star map posters. The source code is on [GitHub](https://github.com/01iverx/star-map-prints).
 
 ## What It Can Do
 
-Enter the birthplace and time, and it renders the real sky from that moment:
+Enter a birthplace and birth time, and it renders the real sky at that moment:
 
-- **Real stars**: Over 5,000 naked-eye stars (down to magnitude 6), adjusted for precession based on the birth date and converted to local horizontal coordinates. Only stars visible above the horizon are drawn.
+- **Real stars**: Over 5,000 naked-eye stars (down to magnitude 6), corrected for precession to the birth date and transformed into local horizontal coordinates. Only the sky visible above the horizon is drawn.
 - **Sun, Moon, and planets**: The Moon is rendered with its actual phase and sunlit orientation for that day, and the five naked-eye planets appear right where they belong.
-- **Local time**: Input time is interpreted as the birthplace's wall-clock time. The app looks up the time zone from coordinates and handles daylight saving time transitions properly.
-- **Multiple layouts**: Classic pure circle, Atlas (with an azimuth ring and legend), Heritage (with a graduated ring and 16-point compass rose), plus custom designs where you can freely mix and match rings, borders, legends, color palettes, and fonts.
-- **Multiple languages**: The UI supports 8 languages including Simplified Chinese, Traditional Chinese, English, Japanese, and Korean, and you can even add a seal-script stamp as a signature on the poster.
+- **Local time**: Input is interpreted as the birthplace's "wall clock time." The app looks up the time zone from latitude and longitude and handles Daylight Saving Time transitions properly.
+- **Multiple layouts**: A classic clean circle, Atlas with an azimuth ring and legend, Heritage with a graduated dial and 16-point compass rose, plus custom designs where you can mix and match rings, borders, legends, color palettes, and fonts.
+- **Multiple languages**: The UI supports 8 languages including Simplified Chinese, Traditional Chinese, English, Japanese, and Korean, and you can add a seal script stamp on the poster as a signature.
 
-The map uses a zenith-centered azimuthal equidistant projection. Imagine lying on the ground with your head pointing north and looking up at the sky—that's why **East is on the left**. It might feel counterintuitive at first glance, but that's literally what you see when looking up.
+The star map uses a zenith-centered azimuthal equidistant projection. Imagine lying on the ground with your head pointing north and looking straight up—which puts **East on the left**. It might feel counterintuitive at first glance, but that's literally what you see when you look up at the real sky (it's also how my brain tells north, south, east, and west apart in real life).
 
 ## Designed for Print
 
-Since it's a gift, it needs to be printed and framed in the end.
+Since it's a gift, it eventually has to be printed and framed.
 
-A design that looks great on screen doesn't necessarily look good in print. Dark backgrounds tend to look muddy on photo paper, thin lines can vanish under a print shop's halftone screen, and printing a full page of deep blue on a home inkjet printer is a disaster.
+Having done some poster design back in college, I knew a bit about UI fundamentals. A design that looks great on screen doesn't necessarily look good on paper. Dark backgrounds tend to look muddy on photo paper, hairlines can vanish completely under a print shop's halftone screen, and printing a full page of deep navy on a home inkjet printer is downright unusable.
 
-So I built four output modes for it:
+So I built four output modes:
 
 | Mode | Best For | Adjustments Made |
 |---|---|---|
 | Screen | Phones, monitors | Exact colors, 2400 px PNG or SVG |
 | Photo Print | Photo labs, photo paper | 300 dpi, lifted shadows, thickened hairlines |
 | Print Shop | Offset printing, large format | PDF with 3 mm bleed and crop marks, stroke widths and opacity tuned for halftones |
-| Home Print | Office, inkjet | Dark ink on white paper, avoids full-page ink coverage |
+| Home Print | Office, inkjet | Dark ink on white paper, no full-page ink coverage |
 
-Exported files embed font subsets, so the SVG, PNG, JPEG, and PDF outputs look identical to the preview.
+Exported files embed font subsets, so the SVG, PNG, JPEG, and PDF look identical to the preview.
 
 ## Mostly Written by AI
 
 To be honest, **the vast majority of the code in this project was written by AI.**
 
-My role was more like a product manager combined with a design reviewer: clearly stating what I wanted, inspecting the results, pointing out flaws, and giving the next round of requirements. For example:
+My role felt much more like a product manager combined with a design reviewer: articulating what I wanted, inspecting the output, nitpicking, and giving the next round of instructions. Things like:
 
-- "Capture the feel of classic star map posters, but make it look more refined."
-- "Colors should adapt automatically for different output targets."
+- "Take inspiration from classic star map posters, but make it feel more refined."
+- "Colors should automatically adapt to different output targets."
 - "Why is the English UI showing Chinese default copy?"
 - "Can the stamp use seal script?"
 
-AI handled the research, library selection, coding, and tests. Ephemeris calculations use [Astronomy Engine](https://github.com/cosinekitty/astronomy), the star catalog and constellation lines come from [d3-celestial](https://github.com/ofrohn/d3-celestial), and time zone lookup uses [tz-lookup](https://github.com/photostructure/tz-lookup).
+AI handled the research, library selection, coding, and tests. Ephemeris calculations use [Astronomy Engine](https://github.com/cosinekitty/astronomy), star catalogs and constellation lines come from [d3-celestial](https://github.com/ofrohn/d3-celestial), and time zone lookups use [tz-lookup](https://github.com/photostructure/tz-lookup).
 
-Once the code was written, I also had AI run two rounds of "self-review":
+Once it was written, I had AI run two rounds of "self-review":
 
-1. **Code review**: Found 7 bugs—such as race conditions during export, canvas size limits on iOS, and handling years before 100 CE—and fixed all of them.
-2. **Design review**: Audited usability and visual hierarchy item by item, fixing issues like mobile preview layout, upside-down text along rings, and overly small font sizes.
+1. **Code review**: Caught 7 bugs—including export race conditions, canvas size limits on iOS, and handling years before 100 CE—and fixed all of them.
+2. **Design review**: Audited usability and visual hierarchy item by item, fixing mobile previews, upside-down text along rings, and overly small font sizes.
 
-One small hiccup: location search originally used OpenStreetMap, which had spotty connectivity in China, so we switched to Open-Meteo first with OSM as a fallback. Troubleshooting that on my own might have taken an entire evening.
+One small hiccup along the way: location search originally used OpenStreetMap, which was flaky from mainland China, so we switched to Open-Meteo primary with OSM as a fallback. Troubleshooting something like that manually might have eaten up an entire evening.
 
-The whole experience made one thing very clear to me: **AI dramatically shrinks the distance between "I have an idea" and "it's live."** In the past, I probably would have given up on a project like this because of the sheer workload. Now, it has become a gift I can give with my own hands.
+The whole experience gave me a very tangible sense of something: **AI has dramatically shortened the distance between "I have an idea" and "it's live."** In the past, I probably would have given up on a project like this because of the sheer workload. Now, it's a gift I can give with my own hands.
 
 ## Final Thoughts
 
-Code gets outdated, libraries move on, and web pages might stop loading someday.
+Code goes stale, libraries get upgraded, and one day the web page might stop loading.
 
-But that printed star map will remain. The sky it captures belonged solely to her in that single moment.
+But that printed star map will stay. The sky it captures belonged to her alone in that single moment.
 
-May you look up at the stars when you grow up and know that you came from beneath this very sky. May you stay curious, stay brave, and always be happy.
+When you look up at the stars as you grow older, may you know they witnessed your arrival. May you stay curious, stay brave, and always be happy.
 
-> Want to make one for yourself or your family? Try [Star Map Prints](https://01iverx.github.io/star-map-prints/) directly.
+> Want to make one for yourself or your family? Give [Star Map Prints](https://01iverx.github.io/star-map-prints/) a try.
