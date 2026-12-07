@@ -351,6 +351,36 @@ body.fx-off .glitch::after {
   padding: 0;
 }
 
+/* 表格：窄屏时横向滚动，不撑破版面 */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.prose th,
+.prose td {
+  padding: 8px 12px;
+  border: 1px solid var(--border-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-family: var(--mono);
+  color: var(--cyan);
+  background: rgba(0, 240, 255, 0.08);
+  white-space: nowrap;
+}
+
+.prose tbody tr:nth-child(even) {
+  background: rgba(0, 240, 255, 0.03);
+}
+
 footer.hud-footer {
   margin-top: 18px;
   text-align: center;
